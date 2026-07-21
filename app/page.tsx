@@ -2,7 +2,9 @@ import dynamic from "next/dynamic";
 
 import BenchmarkDashboard from "@/components/BenchmarkDashboard";
 import FinalCTA from "@/components/FinalCTA";
+import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import Navbar from "@/components/Navbar";
 import ScrollReveal from "@/components/ScrollReveal";
 import ValueProps from "@/components/ValueProps";
 
@@ -27,14 +29,18 @@ const ParticleLattice = dynamic(
 
 export default function Page() {
   return (
-    <main>
-      <ScrollReveal>
-        {/* Hero's slot is `relative min-h-*`; the lattice must fill it. */}
-        <Hero canvas={<ParticleLattice className="absolute inset-0" />} />
-        <ValueProps />
-        <BenchmarkDashboard />
-        <FinalCTA />
-      </ScrollReveal>
-    </main>
+    <div id="top">
+      <Navbar />
+      <main>
+        <ScrollReveal>
+          {/* Hero's slot is `relative min-h-*`; the lattice must fill it. */}
+          <Hero canvas={<ParticleLattice className="absolute inset-0" />} />
+          <ValueProps />
+          <BenchmarkDashboard />
+          <FinalCTA />
+        </ScrollReveal>
+      </main>
+      <Footer />
+    </div>
   );
 }

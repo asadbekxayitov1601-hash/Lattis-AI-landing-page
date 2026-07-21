@@ -84,9 +84,11 @@ const PROPS = [
   },
 ] as const;
 
+import GlowBorder from "./GlowBorder";
+
 export default function ValueProps() {
   return (
-    <section className="container-page py-24 md:py-32">
+    <section id="why" className="container-page scroll-mt-24 py-24 md:py-32">
       <div className="max-w-2xl">
         <p className="eyebrow">Why local-first</p>
         <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">
@@ -97,7 +99,9 @@ export default function ValueProps() {
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         {PROPS.map((p) => (
           // [data-reveal]: animated by the assembler's ScrollReveal wrapper (see header comment).
-          <article key={p.title} data-reveal className="card">
+          // relative: hosts the pointer-tracking GlowBorder (21st.dev port).
+          <article key={p.title} data-reveal className="card relative">
+            <GlowBorder />
             <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface text-accent">
               {p.icon}
             </div>

@@ -6,7 +6,10 @@ import WaitlistForm from "./WaitlistForm";
  */
 export default function FinalCTA() {
   return (
-    <section className="container-page py-24 md:py-32">
+    <section
+      id="early-access"
+      className="container-page scroll-mt-24 py-24 md:py-32"
+    >
       <div className="mx-auto max-w-2xl text-center">
         <p className="eyebrow">Early access</p>
         <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight text-white md:text-5xl">
@@ -20,10 +23,7 @@ export default function FinalCTA() {
           <WaitlistForm />
         </div>
       </div>
-
-      <p className="mt-24 text-center font-mono text-xs text-slate-dim">
-        © {new Date().getFullYear()} Lattis AI
-      </p>
+      {/* © line lives in the site Footer now */}
     </section>
   );
 }

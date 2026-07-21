@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { METRICS } from "@/lib/metrics";
+import GlowBorder from "./GlowBorder";
 
 /**
  * BenchmarkDashboard — terminal-chrome metrics panel.
@@ -147,7 +148,10 @@ export default function BenchmarkDashboard() {
   }, []);
 
   return (
-    <section className="container-page py-24 md:py-32">
+    <section
+      id="benchmarks"
+      className="container-page scroll-mt-24 py-24 md:py-32"
+    >
       <div className="max-w-2xl">
         <p className="eyebrow">Benchmarks</p>
         <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">
@@ -155,10 +159,15 @@ export default function BenchmarkDashboard() {
         </h2>
       </div>
 
+      {/* relative: hosts the pointer-tracking GlowBorder (21st.dev port).
+          overflow-hidden moved to an inner wrapper so the glow's -inset
+          pseudo-element isn't clipped. */}
       <div
         ref={rootRef}
-        className="mt-12 overflow-hidden rounded-2xl border border-line bg-surface shadow-card"
+        className="relative mt-12 rounded-2xl border border-line bg-surface shadow-card"
       >
+        <GlowBorder spread={28} proximity={72} />
+        <div className="overflow-hidden rounded-[inherit]">
         {/* Terminal chrome */}
         <div className="flex items-center gap-3 border-b border-line bg-surface-2/60 px-5 py-3">
           <div className="flex gap-1.5" aria-hidden="true">
@@ -228,6 +237,7 @@ export default function BenchmarkDashboard() {
           Measured on commodity hardware · full methodology in the technical
           report
         </p>
+        </div>
       </div>
     </section>
   );

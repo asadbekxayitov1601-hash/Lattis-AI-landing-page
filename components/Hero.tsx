@@ -15,7 +15,14 @@ export default function Hero({ canvas }: HeroProps) {
     <section className="container-page grid items-center gap-12 py-24 md:py-32 lg:grid-cols-2 lg:gap-16">
       {/* Left: message + capture */}
       <div>
-        <p className="eyebrow">Local-first inference engine</p>
+        {/* badge chip: quiet mono capsule with a live pulse dot */}
+        <p className="inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent/5 px-4 py-1.5">
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 animate-pulseline rounded-full bg-accent-teal"
+          />
+          <span className="eyebrow">Local-first inference engine</span>
+        </p>
 
         <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl xl:text-6xl">
           <span className="block">Run Large LLMs Locally.</span>
